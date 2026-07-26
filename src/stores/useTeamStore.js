@@ -1,11 +1,13 @@
 import { create } from "zustand";
 import { fetchTeams } from "../services/targetApis.js"
 
+
 const useTeamStore = create((set, get) => ({
     teams: [],
     teamData: [],
     loading: false,
     error: null,
+
 
     getTeams: async () => {
         set({ loading: true });
@@ -19,9 +21,10 @@ const useTeamStore = create((set, get) => ({
     },
 
     getTeamData: () => get().teams.map((team) => ({
+        "Team Position": team.position,
         "Team Name": team.Constructor.name,
-        "Nationality": team.Constructor.nationality,
-        "URL": team.Constructor.url,
+        "Team Details": `Details ${team.Constructor.url}`,
+
         "Team Points": team.points
     }))
 

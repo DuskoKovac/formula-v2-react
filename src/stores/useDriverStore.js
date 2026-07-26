@@ -21,9 +21,10 @@ const useDriverStore = create((set, get) => ({
     },
 
     getDriverData: () => get().drivers.map((driver) => ({
+        "Position": driver.position,
         "Driver Name": `${driver.Driver.givenName} ${driver.Driver.familyName}`,
         "Team": driver.Constructors[0].name,
-        "Date of Birth": driver.Driver.dateOfBirth
+        "Driver Points": driver.points
     }))
 
 }));
