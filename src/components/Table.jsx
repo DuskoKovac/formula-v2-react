@@ -1,3 +1,5 @@
+import '../styles/table.css'
+
 export default function Table(props) {
     return (
         <div className="table-div">
@@ -7,7 +9,7 @@ export default function Table(props) {
                     <tr>
                         {props.labels.map((item) => {
                             return (
-                                <td>{item}</td>
+                                <th>{item}</th>
 
                             )
                         })}

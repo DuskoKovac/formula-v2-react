@@ -21,10 +21,10 @@ const useTeamStore = create((set, get) => ({
     },
 
     getTeamData: () => get().teams.map((team) => ({
+        "Team Id": team.Constructor.constructorId,
         "Team Position": team.position,
         "Team Name": team.Constructor.name,
-        "Team Details": `Details ${team.Constructor.url}`,
-
+        "Team Details": team.Constructor.url,
         "Team Points": team.points
     }))
 

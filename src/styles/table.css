@@ -1,0 +1,33 @@
+import 
+
+.table-div{
+    max-width: 80%
+    
+}
+
+.table{
+    table-layout: fixed;
+    width:80%;
+    margin:dvw;
+}
+.link-icon{
+    width: 15px;
+}
+
+/* Targets the 1st column */
+th:nth-child(1), td:nth-child(1) {
+  width: 10%;
+}
+
+/* Targets the 2nd column */
+th:nth-child(2), td:nth-child(2) {
+  width:50%;
+}
+
+/* Targets the 3rd column */
+th:nth-child(3), td:nth-child(3) {
+  width: 20%;
+}
+th:nth-child(4), td:nth-child(4) {
+  width: 10%;
+}

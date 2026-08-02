@@ -1,14 +1,26 @@
 import { useEffect } from "react";
 import useTeamStore from "../stores/useTeamStore.js"
 import Table from "../components/Table.jsx";
+import { useNavigate } from "react-router";
 
 export default function Teams() {
     const { teams, loading, getTeams, getTeamData } = useTeamStore();
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        getTeams();
+    }, []);
+
+    const handleClick = (id) => {
+        navigate(`/teams/details/${id}`);
+    };
+
     const teamData = getTeamData();
-    const labels = teamData.length > 0 ? Object.keys(teamData[0]) : [];
+    const labels = ["Team Position", "Team Name", "Team Details", "Team Points"];
+
     const values = teamData.map((item) => [
         item["Team Position"],
-        item["Team Name"],
+        <div onClick={() => handleClick(item["Team Id"])} style={{ cursor: "pointer" }}>{item["Team Name"]}</div>,
         <a href={item["Team Details"]} target="_blank">
             Details <img src="/General/link-black.png" className="link-icon" />
         </a>,
@@ -16,9 +28,14 @@ export default function Teams() {
 
     ]);
 
-    useEffect(() => {
-        getTeams();
-    }, []);
+
+
+
+
+
+
+
+
 
     if (loading) {
         return <p>Loading</p>

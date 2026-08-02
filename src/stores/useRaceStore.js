@@ -1,6 +1,7 @@
 import { create } from "zustand"
 import { fetchRaces } from "../services/targetApis.js"
 
+
 const useRaceStore = create((set, get) => ({
     races: [],
     racesData: [],
@@ -20,10 +21,12 @@ const useRaceStore = create((set, get) => ({
 
     getRacesData: () => get().races.map((race) => ({
         "Round": race.round,
-        "Country": race.Circuit.Location.country,
-        "Race Name": race.Circuit.circuitName,
-        "Date of Race": race.date,
-        "Winner": race.Results[0].Driver.familyName
+        "Grand Prix": race.raceName,
+        "Circuit": race.Circuit.circuitName,
+        "Date": race.date,
+        "Winner Id": race.Results[0].Driver.driverId,
+        "Winner": race.Results[0].Driver.familyName,
+
 
     }))
 
